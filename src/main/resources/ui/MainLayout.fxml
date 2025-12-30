@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="az.dtw.speech.ui.MainController">
+
+    <top>
+        <ToolBar>
+            <Button fx:id="btnRecord" text="🎤 Record" onAction="#onRecordClick"/>
+            <Button fx:id="btnAnalyze" text="🔎 Analyze" onAction="#onAnalyzeClick"/>
+
+            <Separator/>
+            <Button text="💾 Sıfır" onAction="#onSaveZero"/>
+            <Button text="💾 Bir" onAction="#onSaveBir"/>
+            <Button text="💾 İki" onAction="#onSaveIki"/>
+
+            <Label fx:id="lblResult" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+        </ToolBar>
+
+    </top>
+
+    <center>
+        <BarChart fx:id="barChart" title="DTW Similarity Distances">
+            <xAxis>
+                <CategoryAxis label="Word"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Distance"/>
+            </yAxis>
+        </BarChart>
+    </center>
+
+</BorderPane>
